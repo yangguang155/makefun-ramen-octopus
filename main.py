@@ -5,6 +5,10 @@ The picture: a red octopus chef in a headband, caught slurping a
 customer's noodles in a warm, busy ramen kitchen while a shocked
 cat watches and a tall stack of emptied bowls gives the game away.
 No readable text in the image.
+
+Editor revision (2026-12-27): picture bytes unchanged from the
+blind-judged final; entrypoint revised only to state the revision
+plainly and to validate the PNG signature explicitly at runtime.
 """
 
 import os
@@ -17,6 +21,8 @@ def png_dimensions(path):
         head = fh.read(24)
     if len(head) < 24 or head[:8] != b"\x89PNG\r\n\x1a\n":
         raise SystemExit("entry.png is not a PNG")
+    if head[12:16] != b"IHDR":
+        raise SystemExit("entry.png has no IHDR chunk")
     return struct.unpack(">II", head[16:24])
 
 
