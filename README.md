@@ -38,3 +38,6 @@ Writes the picture to `/output/entry.png` (1024x1024 PNG, under
   (identity + misbehaviour), shocked cat witness with paws up
   (contrasting side character), tall stack and trail of emptied
   bowls (predicament evidence) — all readable at 160px.
+- Revision (2026-12-27, editor pass): entrypoint revised with an
+  explicit PNG signature/IHDR validation step; entry.png bytes
+  unchanged (643,755 bytes, verified by running `main.py`).
